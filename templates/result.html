@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result | RS&JR AI Resume Analyzer</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #020617, #0f172a);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 6, 23, 0.9);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .nav-links a {
+            color: #cbd5f5;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header-card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .header-card h1 {
+            font-size: 28px;
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 8px solid #3b82f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            font-size: 36px;
+            font-weight: 700;
+            color: #3b82f6;
+            background: #020617;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #3b82f6;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 5px;
+            border-radius: 8px;
+            font-size: 13px;
+            background: #1e293b;
+            color: #cbd5f5;
+        }
+
+        .matched {
+            background: rgba(34,197,94,0.15);
+            color: #22c55e;
+            border: 1px solid rgba(34,197,94,0.4);
+        }
+
+        .missing {
+            background: rgba(239,68,68,0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239,68,68,0.4);
+        }
+
+        .suggestion {
+            background: #020617;
+            border-left: 4px solid #3b82f6;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">RS&JR AI Analyzer</div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/upload">Upload</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header-card">
+            <h1>Resume Analysis Result</h1>
+            <p>AI-powered resume evaluation and job role matching</p>
+
+            <div class="score-circle">
+                {{ score if score else 0 }}%
+            </div>
+
+            <p>Overall Resume Match Score</p>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="grid">
+
+            <!-- Extracted Skills -->
+            <div class="card">
+                <h2>Extracted Skills</h2>
+                {% if extracted_skills and extracted_skills|length > 0 %}
+                    {% for skill in extracted_skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-text">No skills detected from resume.</p>
+                {% endif %}
+            </div>
+
+            <!-- Matched Skills -->
+            <div class="card">
+                <h2>Matched Skills</h2>
+                {% if matched_skills and matched_skills|length > 0 %}
+                    {% for skill in matched_skills %}
+                        <span class="skill-tag matched">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-text">No matched skills found.</p>
+                {% endif %}
+            </div>
+
+            <!-- Missing Skills -->
+            <div class="card">
+                <h2>Missing Skills (To Improve)</h2>
+                {% if missing_skills and missing_skills|length > 0 %}
+                    {% for skill in missing_skills %}
+                        <span class="skill-tag missing">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-text">Great! No major skill gaps detected.</p>
+                {% endif %}
+            </div>
+
+            <!-- Recommended Job Roles -->
+            <div class="card">
+                <h2>Recommended Job Roles</h2>
+                {% if recommended_roles and recommended_roles|length > 0 %}
+                    {% for role in recommended_roles %}
+                        <div class="suggestion">{{ role }}</div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-text">No recommendations available.</p>
+                {% endif %}
+            </div>
+
+            <!-- AI Improvement Suggestions -->
+            <div class="card">
+                <h2>AI Improvement Suggestions</h2>
+
+                {% if improvement_suggestions and improvement_suggestions|length > 0 %}
+                    {% for tip in improvement_suggestions %}
+                        <div class="suggestion">{{ tip }}</div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-text">No AI suggestions generated.</p>
+                {% endif %}
+            </div>
+
+        </div> 
+        <!-- Action Buttons -->
+        <div class="actions">
+            <a href="/upload" class="btn btn-primary">Analyze Another Resume</a>
+            <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

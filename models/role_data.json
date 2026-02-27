@@ -1,0 +1,172 @@
+[
+  {
+    "title": "Data Scientist",
+    "skills": [
+      "python",
+      "machine learning",
+      "data analysis",
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "statistics",
+      "data visualization",
+      "matplotlib",
+      "seaborn"
+    ],
+    "description": "Analyze large datasets, build predictive models, and extract insights using machine learning and statistical techniques."
+  },
+  {
+    "title": "Machine Learning Engineer",
+    "skills": [
+      "python",
+      "tensorflow",
+      "pytorch",
+      "deep learning",
+      "mlops",
+      "model deployment",
+      "scikit-learn",
+      "nlp"
+    ],
+    "description": "Design, develop, and deploy machine learning models into scalable production systems."
+  },
+  {
+    "title": "Data Analyst",
+    "skills": [
+      "sql",
+      "excel",
+      "power bi",
+      "tableau",
+      "data visualization",
+      "statistics",
+      "python",
+      "pandas"
+    ],
+    "description": "Collect, clean, and analyze data to generate reports and business insights using analytical tools."
+  },
+  {
+    "title": "Software Engineer",
+    "skills": [
+      "java",
+      "python",
+      "data structures",
+      "algorithms",
+      "oop",
+      "system design",
+      "git",
+      "api"
+    ],
+    "description": "Design and develop scalable software applications using strong programming and problem-solving skills."
+  },
+  {
+    "title": "Backend Developer",
+    "skills": [
+      "python",
+      "flask",
+      "django",
+      "mysql",
+      "postgresql",
+      "rest api",
+      "node.js",
+      "api",
+      "database"
+    ],
+    "description": "Build server-side applications, APIs, and database-driven systems for web and mobile platforms."
+  },
+  {
+    "title": "Frontend Developer",
+    "skills": [
+      "html",
+      "css",
+      "javascript",
+      "react",
+      "vue",
+      "angular",
+      "bootstrap",
+      "ui/ux"
+    ],
+    "description": "Develop interactive and responsive user interfaces using modern frontend frameworks and design principles."
+  },
+  {
+    "title": "Full Stack Developer",
+    "skills": [
+      "html",
+      "css",
+      "javascript",
+      "react",
+      "node.js",
+      "flask",
+      "django",
+      "mysql",
+      "mongodb"
+    ],
+    "description": "Work on both frontend and backend development to build complete web applications."
+  },
+  {
+    "title": "AI Engineer",
+    "skills": [
+      "python",
+      "artificial intelligence",
+      "machine learning",
+      "deep learning",
+      "nlp",
+      "tensorflow",
+      "pytorch",
+      "computer vision"
+    ],
+    "description": "Develop AI-powered systems, NLP models, and intelligent automation solutions."
+  },
+  {
+    "title": "DevOps Engineer",
+    "skills": [
+      "docker",
+      "kubernetes",
+      "aws",
+      "azure",
+      "ci/cd",
+      "jenkins",
+      "linux",
+      "cloud computing"
+    ],
+    "description": "Manage deployment pipelines, cloud infrastructure, and automation for scalable applications."
+  },
+  {
+    "title": "Cybersecurity Analyst",
+    "skills": [
+      "cybersecurity",
+      "networking",
+      "ethical hacking",
+      "penetration testing",
+      "security analysis",
+      "linux",
+      "cryptography"
+    ],
+    "description": "Protect systems and networks by identifying vulnerabilities and implementing security measures."
+  },
+  {
+    "title": "Mobile App Developer",
+    "skills": [
+      "android",
+      "ios",
+      "flutter",
+      "react native",
+      "java",
+      "kotlin",
+      "swift"
+    ],
+    "description": "Develop mobile applications for Android and iOS platforms using modern mobile frameworks."
+  },
+  {
+    "title": "Cloud Engineer",
+    "skills": [
+      "aws",
+      "azure",
+      "gcp",
+      "cloud computing",
+      "docker",
+      "kubernetes",
+      "linux",
+      "devops"
+    ],
+    "description": "Design and manage cloud infrastructure, deployment systems, and scalable cloud solutions."
+  }
+]

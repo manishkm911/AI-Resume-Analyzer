@@ -1,0 +1,306 @@
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.logo-subtitle {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #e2e8f0;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #38bdf8;
+}
+
+.nav-item.active {
+    color: #38bdf8;
+    border-bottom: 2px solid #38bdf8;
+    padding-bottom: 4px;
+}
+
+.logout-btn {
+    color: #f87171;
+}
+
+.logout-btn:hover {
+    color: #ef4444;
+}
+
+/* ================= FLASH MESSAGE ================= */
+.flash-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.flash-success {
+    width: 80%;
+    max-width: 900px;
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+    padding: 14px 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.flash-text {
+    font-weight: 600;
+    font-size: 15px;
+    color: white;
+}
+
+/* ================= MAIN WRAPPER ================= */
+.main-wrapper {
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* ================= UPLOAD PAGE CONTAINER ================= */
+.upload-page-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= INFO PANEL ================= */
+.info-panel {
+    flex: 1;
+    background: rgba(30, 41, 59, 0.6);
+    padding: 35px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.info-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #38bdf8;
+}
+
+.info-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #cbd5f5;
+    margin-bottom: 20px;
+}
+
+.feature-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.feature-list li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #e2e8f0;
+}
+
+/* ================= UPLOAD CARD ================= */
+.upload-card {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.card-header {
+    margin-bottom: 25px;
+}
+
+.card-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.card-subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* ================= FILE UPLOAD ================= */
+.upload-form {
+    width: 100%;
+}
+
+.file-upload-section {
+    margin: 25px 0;
+}
+
+.file-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+}
+
+.file-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background-color: #020617;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.file-input:hover {
+    border-color: #38bdf8;
+}
+
+.file-help-text {
+    font-size: 12px;
+    margin-top: 8px;
+    color: #94a3b8;
+}
+
+/* ================= DIVIDER ================= */
+.divider {
+    margin: 25px 0;
+    position: relative;
+    text-align: center;
+}
+
+.divider span {
+    background: #0f172a;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #334155;
+    z-index: -1;
+}
+
+/* ================= BUTTON ================= */
+.button-section {
+    margin-top: 10px;
+}
+
+.analyze-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.analyze-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+}
+
+/* ================= EXTRA INFO ================= */
+.additional-info {
+    margin-top: 20px;
+}
+
+.info-note {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    background: rgba(15, 23, 42, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-text {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* ================= RESPONSIVE (SAFE) ================= */
+@media (max-width: 900px) {
+    .upload-page-container {
+        flex-direction: column;
+    }
+
+    .info-panel {
+        width: 100%;
+    }
+
+    .upload-card {
+        width: 100%;
+    }
+}

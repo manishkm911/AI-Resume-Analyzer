@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS&JR AI Resume Recommendation System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-login:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-register {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background: #2563eb;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 80vh;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: #3b82f6;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cbd5f5;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            margin-top: 20px;
+        }
+
+        .cta-buttons a {
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        .cta-main {
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .cta-main:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            width: 280px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #3b82f6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #020617;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">RS&JR AI</div>
+        <div class="nav-buttons">
+            <a href="/login">
+                <button class="btn btn-login">Login</button>
+            </a>
+            <a href="/register">
+                <button class="btn btn-register">Register</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                Smart <span class="highlight">AI Resume Analyzer</span><br>
+                & Job Recommendation System
+            </h1>
+            <p>
+                Upload your resume and get AI-powered skill analysis,
+                job role matching, and personalized career recommendations
+                using NLP and Machine Learning.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="/register">
+                    <button class="cta-main">Get Started</button>
+                </a>
+                <a href="/login">
+                    <button class="cta-main">Login to Dashboard</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>📄 Resume Parsing</h3>
+            <p>Automatically extracts skills, education, and experience using NLP.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤖 AI Skill Analysis</h3>
+            <p>Analyzes your resume and identifies strong and missing skills.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🎯 Job Recommendation</h3>
+            <p>Recommends the best job roles based on your profile and skills.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>©️ 2025 RS&JR AI Resume Recommendation System | Final Year Project</p>
+    </footer>
+
+</body>
+</html>
